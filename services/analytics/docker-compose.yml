@@ -1,0 +1,20 @@
+# FastAPI + SQLite on a named volume. Copy .env.example to .env and set secrets / Drive / or LOCAL_XLSX_PATH.
+#
+# Run: docker compose up --build -d
+# Sync: curl -X POST -H "Authorization: Bearer $API_SECRET" http://localhost:8000/sync
+# Health: curl http://localhost:8000/health
+
+services:
+  analytics:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/data/bazaraki.db
+    volumes:
+      - analytics_data:/app/data
+
+volumes:
+  analytics_data:

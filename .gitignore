@@ -1,0 +1,21 @@
+# Python
+services/analytics/.venv/
+services/analytics/data/
+*.pyc
+__pycache__/
+.pytest_cache/
+
+# Node / Next
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# OS / IDE
+.DS_Store
+.idea/
+*.swp
